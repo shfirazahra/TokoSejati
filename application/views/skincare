@@ -1,0 +1,107 @@
+<div class="main-content-wrapper d-flex clearfix">
+
+    <div class="mobile-nav"></div>
+
+    <div class="shop_sidebar_area">
+
+        <div class="widget catagory mb-50">
+            <h6 class="widget-title mb-30">Categories</h6>
+
+            <div class="catagories-menu">
+                <ul>
+                <?php 
+                // Pastikan $kategori ada sebelum melakukan loop
+                if (isset($kategori) && is_array($kategori)) {
+                    foreach($kategori as $k) { 
+                ?>
+                    <li><a href="<?php echo site_url('Skincare/skincare_kategori/'.$k->kategori); ?>"><?php echo $k->kategori; ?></a></li>
+                <?php 
+                    }
+                } else {
+                    // Opsional: Tampilkan pesan jika tidak ada kategori
+                    // echo '<li><a>Tidak ada kategori</a></li>';
+                }
+                ?>
+                </ul>
+            </div>
+        </div>
+
+        <div class="widget price mb-50">
+            <h6 class="widget-title mb-30">Price</h6>
+            <div class="widget-desc">
+                <div class="slider-range">
+                    <div data-min="0" data-max="100000000" data-unit="Rp" class="slider-range-price ui-slider ui-slider-horizontal ui-widget ui-widget-content ui-corner-all" data-value-min="10" data-value-max="100000000" data-label-result="">
+                        <div class="ui-slider-range ui-widget-header ui-corner-all"></div>
+                        <span class="ui-slider-handle ui-state-default ui-corner-all" tabindex="0"></span>
+                        <span class="ui-slider-handle ui-state-default ui-corner-all" tabindex="0"></span>
+                    </div>
+                    <div class="range-price">Rp.0 - Rp.100.000.000,00</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="amado_product_area section-padding-100">
+        <div class="container-fluid">
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="product-topbar d-xl-flex align-items-end justify-content-between">
+                        <div class="total-products">
+                            <p>Showing 1-8 of 25</p>
+                            </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+
+            <?php
+            // Memulai loop untuk menampilkan setiap produk
+            if (isset($skincare) && is_array($skincare)) {
+                foreach($skincare as $p){
+            ?>
+
+                <div class="col-12 col-sm-6 col-md-12 col-xl-6">
+                    
+                    <a href="<?php echo site_url('Skincare/detail/'.$p->kode); ?>">
+                        
+                        <div class="single-product-wrapper">
+                            
+                            <div class="product-img">
+                                <img src="<?php echo base_url('assets/img-product/'.$p->foto);?>" alt="<?php echo $p->merk; ?>">
+                                <img class="hover-img" src="<?php echo base_url('assets/img-product/'.$p->foto);?>" alt="<?php echo $p->merk; ?>">
+                            </div>
+
+                            <div class="product-description d-flex align-items-center justify-content-between">
+                                <div class="product-meta-data">
+                                    <div class="line"></div>
+                                    <p class="product-price">Rp. <?php echo number_format($p->hargajual,2,',','.')?></p>
+                                    
+                                    <h6><?php echo $p->merk; ?></h6>
+                                    
+                                </div>
+                                <div class="ratings-cart text-right">
+                                    </div>
+                            </div>
+
+                        </div>
+                    </a> </div>
+                
+            <?php 
+                } // Tutup foreach $product
+            } else {
+                // Tampilkan pesan jika tidak ada produk
+                echo '<div class="col-12"><p>Tidak ada produk yang tersedia saat ini.</p></div>';
+            }
+            ?>
+
+
+            </div>
+
+            <div class="row">
+                <div class="col-12">
+                    </div>
+            </div>
+        </div>
+    </div>
+    </div>
